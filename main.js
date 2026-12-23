@@ -44,7 +44,7 @@ function extractPdf(file) {
 }
 
 async function askGemini(claim, documentText, apiKey, model) {
-  const prompt = `${POLICY}\nClaim: ${JSON.stringify(claim)}\nDocument text:\n${documentText.slice(0, 12000)}\nReturn only JSON with keys category, amount_eur (number), purpose_clear (boolean), alcohol (boolean), personal (boolean), business_taxi (boolean), client_named (boolean), nights (integer or null), reasoning (one concise sentence). Do not decide approval; apply evidence extraction only.`;
+  const prompt = `${POLICY}\nClaim: ${JSON.stringify(claim)}\nDocument text:\n${documentText.slice(0, 12000)}\nReturn JSON with category, amount_eur (document total), category_amount_eur (subtotal for the selected category), purpose_clear (boolean), alcohol (boolean), personal (boolean), business_taxi (boolean), client_named (boolean), nights (integer or null), reasoning (one concise sentence). For a mixed-category invoice, add the line items by category, choose the category with the largest subtotal, and return that subtotal as category_amount_eur. Category must reflect what was purchased, independently of whether the expense is personal, alcoholic, or reimbursable. Never use other merely because an item is personal or disallowed. A game controller is equipment; a video game or software license is software; an online course or training is services; a book is other; hotel lodging is accommodation; a room rented for a meeting, presentation, or workshop is services. Set alcohol to true only when an alcoholic item is explicitly listed on the receipt; do not infer alcohol from the vendor type or meal context. Set personal to true only when the listed items or document explicitly indicate personal use; ordinary food or drink without alcohol is not itself a personal expense. Do not decide approval; extract evidence only.`;
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
   for (let attempt = 0; attempt < 5; attempt++) {
     try {
@@ -60,6 +60,7 @@ async function askGemini(claim, documentText, apiKey, model) {
               properties: {
                 category: { type: 'STRING', enum: [...CATEGORIES] },
                 amount_eur: { type: 'NUMBER' },
+                category_amount_eur: { type: 'NUMBER' },
                 purpose_clear: { type: 'BOOLEAN' },
                 alcohol: { type: 'BOOLEAN' },
                 personal: { type: 'BOOLEAN' },
@@ -68,7 +69,7 @@ async function askGemini(claim, documentText, apiKey, model) {
                 nights: { type: 'INTEGER', nullable: true },
                 reasoning: { type: 'STRING' },
               },
-              required: ['category', 'amount_eur', 'purpose_clear', 'alcohol', 'personal', 'business_taxi', 'client_named', 'nights', 'reasoning'],
+              required: ['category', 'amount_eur', 'category_amount_eur', 'purpose_clear', 'alcohol', 'personal', 'business_taxi', 'client_named', 'nights', 'reasoning'],
             },
           },
         }),
@@ -81,6 +82,7 @@ async function askGemini(claim, documentText, apiKey, model) {
         const data = await response.json();
         const result = JSON.parse(data.candidates[0].content.parts[0].text);
         if (!Number.isFinite(Number(result.amount_eur))) throw new Error('Gemini returned an invalid amount');
+        if (!Number.isFinite(Number(result.category_amount_eur))) throw new Error('Gemini returned an invalid category subtotal');
         if (!CATEGORIES.has(result.category)) {
           return { ...result, category: 'other', purpose_clear: false, _category_uncertain: true,
             reasoning: `The model returned an invalid category (${String(result.category)}); category and amount need reviewer verification.` };
@@ -96,24 +98,34 @@ async function askGemini(claim, documentText, apiKey, model) {
   throw new Error('Gemini request failed after retries');
 }
 
-function evaluate(claim, ai, isDuplicate) {
+function evaluate(claim, ai, isDuplicate, documentText) {
   const category = ai.category;
   const amount = cents(ai.amount_eur);
+  const categoryAmount = cents(ai.category_amount_eur);
   const claimed = cents(claim.amount_eur);
   const evidence = String(ai.reasoning || 'Document classified from receipt evidence.').trim();
   if (isDuplicate) return ['MANUAL_REVIEW', `The same document appears on multiple claims; reviewer should verify the duplicate and determine which claim is valid. ${evidence}`];
   if (ai._category_uncertain) return ['MANUAL_REVIEW', `The category could not be classified into one allowed category; reviewer should check the invoice line items and select the category with the largest total. ${evidence}`];
   if (amount < 0 || claimed < 0) return ['MANUAL_REVIEW', `A negative amount indicates a credit note; reviewer should verify the refund and accounting treatment. ${evidence}`];
-  if (amount !== claimed) return ['MANUAL_REVIEW', `Claimed amount ${(claimed / 100).toFixed(2)} EUR does not match document amount ${(amount / 100).toFixed(2)} EUR; reviewer should verify the reimbursable total. ${evidence}`];
+  if (amount !== claimed) return ['MANUAL_REVIEW', `Claimed amount ${(claimed / 100).toFixed(2)} EUR does not match the document total ${(amount / 100).toFixed(2)} EUR; reviewer should verify the claim and correct it if needed.`];
+  const gamingItems = /\b(?:video game|game controller|gaming console)\b/i.test(documentText);
+  const documentedGamingPurpose = /\b(?:game|gaming|gameplay)\b/i.test(claim.description) && /\b(?:testing|test|development|qa|research|demo)\b/i.test(claim.description);
+  if (gamingItems && !documentedGamingPurpose) return ['REJECTED', `The receipt lists gaming equipment or entertainment software, which does not support the stated business purpose (${claim.description}); reviewer should treat these items as personal unless the employee provides evidence of a business gaming or testing use.`];
   if (ai.alcohol || ai.personal) return ['REJECTED', `The document indicates alcohol or a personal expense, which is not reimbursable. ${evidence}`];
   if (!ai.purpose_clear) return ['MANUAL_REVIEW', `The business purpose is unclear; reviewer should confirm the expense was work-related. ${evidence}`];
-  if (category === 'meal' && amount > (ai.client_named ? 8000 : 3000)) return ['REJECTED', `Meal exceeds the applicable limit; reviewer should confirm whether a named client was present. ${evidence}`];
+  if (category === 'meal' && categoryAmount > (ai.client_named ? 8000 : 3000)) {
+    const limit = ai.client_named ? 80 : 30;
+    const context = ai.client_named
+      ? 'A named client is stated, so the 80 EUR client-meal limit applies; reviewer should verify the amount and supporting receipt.'
+      : 'No named client is stated, so the 30 EUR limit applies; reviewer should check whether the claim details are complete.';
+    return ['REJECTED', `Meal subtotal of ${(categoryAmount / 100).toFixed(2)} EUR exceeds the ${limit} EUR limit. ${context} ${evidence}`];
+  }
   if (category === 'transport' && /taxi|cab/i.test(claim.description) && !ai.business_taxi) return ['MANUAL_REVIEW', `Taxi eligibility is unclear; reviewer should confirm it was for business. ${evidence}`];
   if (category === 'accommodation') {
     const nights = Number.isInteger(Number(ai.nights)) && Number(ai.nights) > 0 ? Number(ai.nights) : 1;
-    if (amount / nights > 12000) return ['REJECTED', `Accommodation exceeds 120 EUR per night; reviewer should verify stay length and eligible cost. ${evidence}`];
+    if (categoryAmount / nights > 12000) return ['REJECTED', `Accommodation costs ${(categoryAmount / 100 / nights).toFixed(2)} EUR per night across ${nights} night(s), exceeding the 120 EUR limit; reviewer should verify the stay length and eligible amount. ${evidence}`];
   }
-  if (['equipment', 'software', 'services'].includes(category) && amount > 20000) return ['MANUAL_REVIEW', `This ${category} expense exceeds 200 EUR; reviewer should assess the purchase and approval. ${evidence}`];
+  if (['equipment', 'software', 'services'].includes(category) && categoryAmount > 20000) return ['MANUAL_REVIEW', `This ${category} subtotal of ${(categoryAmount / 100).toFixed(2)} EUR exceeds 200 EUR; reviewer should assess the purchase and approval. ${evidence}`];
   return ['APPROVED', evidence];
 }
 
@@ -144,8 +156,9 @@ async function main() {
       results.push({ id: claim.id, category: 'other', amount_eur: cents(claim.amount_eur), decision: 'MANUAL_REVIEW', reasoning: `Document ${claim.document} is missing; reviewer should locate it and verify the claim.` });
       continue;
     }
-    const ai = await askGemini(claim, extractPdf(file), apiKey, model);
-    const [decision, reasoning] = evaluate(claim, ai, counts.get(claim.document) > 1);
+    const documentText = extractPdf(file);
+    const ai = await askGemini(claim, documentText, apiKey, model);
+    const [decision, reasoning] = evaluate(claim, ai, counts.get(claim.document) > 1, documentText);
     results.push({ id: claim.id, category: ai.category, amount_eur: cents(ai.amount_eur), decision, reasoning });
     if (i < claims.length - 1) await new Promise(resolve => setTimeout(resolve, 4200));
   }
