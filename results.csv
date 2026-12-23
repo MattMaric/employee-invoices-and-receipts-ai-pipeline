@@ -1,41 +1,41 @@
 id,category,amount_eur,decision,reasoning
-1,meal,22.00,REJECTED,"The document indicates alcohol or a personal expense, which is not reimbursable. The receipt is for alcohol purchased at a pub with a named client in the description, totaling 22.00 EUR."
-2,software,480.00,MANUAL_REVIEW,This software expense exceeds 200 EUR; reviewer should assess the purchase and approval. The document is an invoice for an annual software development tool license totaling 480.00 EUR.
-3,accommodation,110.00,APPROVED,The document shows a hotel receipt for a single room for 1 night costing 110.00 EUR for a conference in Belgrade.
-4,meal,60.00,APPROVED,"The receipt from Terasa Restaurant totals 60.00 EUR for a business meal with the named client Omega Ltd, and contains no alcohol."
-5,services,150.00,APPROVED,"The document is an invoice for a 4-hour conference room rental for a client presentation totaling 150.00 EUR, falling under the services category."
-6,meal,25.00,APPROVED,The claim is for a meal costing 25.00 EUR at a bistro with no alcohol or named clients mentioned.
-7,software,80.00,APPROVED,The invoice is for a project management software license costing 80.00 EUR with a clear business purpose.
-8,meal,18.00,APPROVED,The receipt from Kod Lale Restaurant totals 18.00 EUR for lunch items without any alcohol or named clients.
-9,meal,95.00,REJECTED,Meal exceeds the applicable limit; reviewer should confirm whether a named client was present. The document is a restaurant receipt for a lunch with a named client totaling 95.00 EUR.
-10,equipment,90.00,REJECTED,"The document indicates alcohol or a personal expense, which is not reimbursable. The claim is for equipment totaling 90.00 EUR with a description for online meetings, but the receipt lists a wireless game controller and video game which are personal items."
-11,services,60.00,MANUAL_REVIEW,"The business purpose is unclear; reviewer should confirm the expense was work-related. The document lists services as agreed for a total of 60.00 EUR with a generic description, making the specific business purpose unclear."
-12,equipment,200.00,APPROVED,"The claim is for office equipment totaling 200.00 EUR, supported by a receipt for a mechanical keyboard and wireless mouse."
-13,transport,10.00,MANUAL_REVIEW,Claimed amount 30.00 EUR does not match document amount 10.00 EUR; reviewer should verify the reimbursable total. The document is a bus ticket for transport from Novi Sad to Belgrade Airport with a total amount of 10.00 EUR matching the claim.
-14,software,49.00,APPROVED,"The invoice is for a UI icon pack one-time license for 49.00 EUR, which falls under the software category."
-15,equipment,-20.00,MANUAL_REVIEW,A negative amount indicates a credit note; reviewer should verify the refund and accounting treatment. The document is a credit note for a returned wireless mouse amounting to -20.00 EUR.
-16,accommodation,115.00,APPROVED,The document is an invoice for a single room accommodation in Vienna for 1 night totaling 115.00 EUR with a clear business purpose stated as a trade fair.
-17,accommodation,140.00,REJECTED,Accommodation exceeds 120 EUR per night; reviewer should verify stay length and eligible cost. Accommodation is the largest expense category at 110 EUR out of a total 140 EUR for 1 night in Belgrade.
-18,equipment,450.00,MANUAL_REVIEW,"This equipment expense exceeds 200 EUR; reviewer should assess the purchase and approval. The document is a receipt for a laptop amounting to 450.00 EUR, which falls under equipment."
-19,meal,24.80,APPROVED,The claim is for a meal costing 24.80 EUR with a named client in the description.
-20,transport,14.00,APPROVED,"The document is a taxi receipt for 14.00 EUR with a business-related description, but the client is not named."
-21,services,40.00,APPROVED,"The receipt shows 40.00 EUR for business card printing, which falls under services."
-22,accommodation,300.00,REJECTED,Accommodation exceeds 120 EUR per night; reviewer should verify stay length and eligible cost. The document is a hotel invoice for 2 nights of accommodation totaling 300.00 EUR with a stated client meeting purpose.
-23,meal,18.00,APPROVED,"The receipt from Kod Lale Restaurant totals 18.00 EUR for lunch items with no alcohol, personal expenses, or named client."
-24,transport,9.00,APPROVED,The document is for an airport bus ticket costing 9.00 EUR with a clear transport purpose.
-25,services,40.00,APPROVED,The receipt details 40.00 EUR for business card printing services.
-26,services,150.00,APPROVED,"The claim is for an online course and book totaling 150.00 EUR, categorized as services with a clear business purpose."
-27,services,100.00,APPROVED,"The document is an invoice for contract translation services amounting to 100.00 EUR with a clear business purpose, though no specific client is named."
-28,meal,40.00,REJECTED,Meal exceeds the applicable limit; reviewer should confirm whether a named client was present. The receipt is for a dinner totaling 40.00 EUR with no client named and no alcohol detected.
-29,other,45.00,MANUAL_REVIEW,The business purpose is unclear; reviewer should confirm the expense was work-related. The receipt lists generic items with a total of 45.00 EUR from Mix Store without a clear business purpose or named client.
-30,equipment,530.00,MANUAL_REVIEW,"This equipment expense exceeds 200 EUR; reviewer should assess the purchase and approval. The largest expense is the laptop at 400.00 EUR, so the category is equipment for the total amount of 530.00 EUR."
-31,services,35.00,APPROVED,"The invoice is for a coworking day pass in Ljubljana, which falls under services and matches the claimed amount of 35.00 EUR with a clear business purpose."
-32,transport,12.00,APPROVED,The document is a bus ticket from Novi Sad to Belgrade totaling 12.00 EUR for a client meeting.
-33,transport,12.00,APPROVED,"The claim is for a taxi ride with a stated business meeting purpose, supported by a receipt showing 12.00 EUR."
-34,equipment,150.00,APPROVED,The claim is for a 24-inch Full HD monitor costing 150.00 EUR with a clear business purpose stated as work.
-35,software,-12.00,MANUAL_REVIEW,A negative amount indicates a credit note; reviewer should verify the refund and accounting treatment. The document is a credit note for a software plan refund with a negative amount of -12.00 EUR.
-36,services,120.00,APPROVED,The document is an invoice for a workshop room rental for 1 day totaling 120.00 EUR.
-37,transport,59.90,APPROVED,The document is a train ticket from Berlin to Hamburg for 59.90 EUR with a clear business purpose stated in the description.
-38,software,12.00,APPROVED,The document is an invoice for a monthly CloudNote Pro plan license totaling 12.00 EUR with a clear business purpose.
-39,transport,30.00,APPROVED,The document shows a 30.00 EUR charge for a monthly city transport pass with a clear public transport purpose.
-40,meal,6.00,APPROVED,"The claim is for breakfast described as a business trip, totaling 6.00 EUR for bakery items."
+1,meal,22.00,REJECTED,"The document indicates alcohol or a personal expense, which is not reimbursable. The receipt shows 22.00 EUR for draft beer and plum brandy at a pub, categorized as a meal with a named client and explicit alcohol."
+2,software,480.00,MANUAL_REVIEW,This software subtotal of 480.00 EUR exceeds 200 EUR; reviewer should assess the purchase and approval. The document is an invoice for an annual license for a development tool amounting to 480.00 EUR.
+3,accommodation,110.00,APPROVED,The document is a hotel receipt for a single room for 1 night totaling 110.00 EUR.
+4,meal,60.00,APPROVED,The receipt shows a meal total of 60.00 EUR with a clear business purpose and a named client.
+5,services,150.00,APPROVED,"The document is an invoice for a conference room rental, which falls under services with a clear business purpose mentioning a client presentation."
+6,meal,25.00,APPROVED,"The receipt details food and drink items totaling 25.00 EUR from a bistro, representing a meal expense without any named client or alcohol."
+7,software,80.00,APPROVED,The invoice is for a project management software license totaling 80.00 EUR with a clear business purpose.
+8,meal,18.00,APPROVED,The document is a restaurant receipt for lunch totaling 18.00 EUR with no alcohol or client named.
+9,meal,95.00,REJECTED,"Meal subtotal of 95.00 EUR exceeds the 80 EUR limit. A named client is stated, so the 80 EUR client-meal limit applies; reviewer should verify the amount and supporting receipt. The receipt is for a meal at a restaurant totaling 95.00 EUR with a client named."
+10,equipment,90.00,REJECTED,"The receipt lists a wireless game controller and video game, which do not support the stated headset for work meetings; treat the items as personal expenses unless the employee provides evidence of a business gaming or testing use."
+11,services,60.00,MANUAL_REVIEW,The business purpose is unclear; reviewer should confirm the expense was work-related. The invoice is for services as agreed totaling 60.00 EUR with a generic description.
+12,equipment,200.00,APPROVED,"The receipt details a purchase of a mechanical keyboard and wireless mouse totaling 200.00 EUR, which falls entirely under the equipment category."
+13,transport,10.00,MANUAL_REVIEW,Claimed amount 30.00 EUR does not match the document total 10.00 EUR; reviewer should verify the claim and correct it if needed.
+14,software,49.00,APPROVED,The document is an invoice for a UI icon pack software license totaling 49.00 EUR.
+15,equipment,-20.00,MANUAL_REVIEW,A negative amount indicates a credit note; reviewer should verify the refund and accounting treatment. The document is a credit note for a returned wireless mouse totaling -20.00 EUR in the equipment category.
+16,accommodation,115.00,APPROVED,The invoice is for a single room accommodation for 1 night in Vienna totaling 115.00 EUR for a trade fair.
+17,accommodation,140.00,APPROVED,The largest subtotal is accommodation at 110.00 EUR for one night out of the 140.00 EUR total invoice.
+18,equipment,450.00,MANUAL_REVIEW,This equipment subtotal of 450.00 EUR exceeds 200 EUR; reviewer should assess the purchase and approval. The document shows a laptop purchase for 450.00 EUR from TechShop.
+19,meal,24.80,APPROVED,The receipt shows lunch items totaling 24.80 EUR with a clear business purpose and a named client.
+20,transport,14.00,APPROVED,The document is a taxi receipt for 14.00 EUR with a clear business taxi purpose.
+21,services,40.00,APPROVED,"The receipt details a total of 40.00 EUR for business card printing, which falls under services."
+22,accommodation,300.00,REJECTED,"Accommodation costs 150.00 EUR per night across 2 night(s), exceeding the 120 EUR limit; reviewer should verify the stay length and eligible amount. The document is an invoice for two nights of hotel accommodation totaling 300.00 EUR with a clear client meeting purpose."
+23,meal,18.00,APPROVED,The receipt shows food and beverage items from a restaurant totaling 18.00 EUR for a workday lunch.
+24,transport,9.00,APPROVED,The document shows a single transport expense for an airport bus ticket to the city centre totaling 9.00 EUR.
+25,services,40.00,APPROVED,The receipt details business card printing services for a total amount of 40.00 EUR.
+26,services,150.00,APPROVED,The total invoice amount is 150.00 EUR with the largest subtotal of 120.00 EUR for the online course classified under services.
+27,services,100.00,APPROVED,The invoice is for contract translation services totaling 100.00 EUR with a clear business purpose.
+28,meal,40.00,REJECTED,"Meal subtotal of 40.00 EUR exceeds the 30 EUR limit. No named client is stated, so the 30 EUR limit applies; reviewer should check whether the claim details are complete. The document shows a meal totaling 40.00 EUR with no alcohol or client named."
+29,other,45.00,MANUAL_REVIEW,The business purpose is unclear; reviewer should confirm the expense was work-related. The receipt lists unspecified items totaling 45.00 EUR from Mix Store without a clear business purpose.
+30,equipment,530.00,MANUAL_REVIEW,"This equipment subtotal of 400.00 EUR exceeds 200 EUR; reviewer should assess the purchase and approval. The invoice includes a laptop, software license, and setup service, with equipment being the largest subtotal at 400.00 EUR."
+31,services,35.00,APPROVED,The invoice is for a coworking space day pass amounting to 35.00 EUR classified under services.
+32,transport,12.00,APPROVED,The document is a bus ticket from Novi Sad to Belgrade for 12.00 EUR with a clear business purpose stated in the claim.
+33,transport,12.00,APPROVED,The document is a taxi receipt for 12.00 EUR with a stated business meeting purpose.
+34,equipment,150.00,APPROVED,The receipt shows a 24-inch Full HD monitor purchased for work with a total amount of 150.00 EUR.
+35,software,-12.00,MANUAL_REVIEW,A negative amount indicates a credit note; reviewer should verify the refund and accounting treatment. The document is a credit note for a software plan refund amounting to -12.00 EUR.
+36,services,120.00,APPROVED,The document is an invoice for a workshop room rental categorized as services with a total amount of 120.00 EUR.
+37,transport,59.90,APPROVED,The document shows a train ticket from Berlin to Hamburg for 59.90 EUR with a clear business purpose mentioning a client visit.
+38,software,12.00,APPROVED,The invoice is for a monthly CloudNote Pro software license for 12.00 EUR with a clear business purpose.
+39,transport,30.00,APPROVED,The receipt is for a monthly city transport pass costing 30.00 EUR with a clear business purpose.
+40,meal,6.00,APPROVED,The receipt is for a breakfast meal consisting of pastry and yogurt totaling 6.00 EUR with a clear business trip purpose.
